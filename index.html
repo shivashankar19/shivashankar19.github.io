@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shiva Shankar | Data Analyst Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F4F6FB;--surface:#FFFFFF;--ink:#0F1630;--muted:#55607A;--line:#D9DEEA;--accent:#3B5BFF;--accent2:#B86E00;--on:#FFFFFF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0F1F;--surface:#121A33;--ink:#EAF0FF;--muted:#9AA8C7;--line:#243055;--accent:#7F9BFF;--accent2:#FFB547;--on:#0A0F1F}}
+:root[data-theme="dark"]{--bg:#0A0F1F;--surface:#121A33;--ink:#EAF0FF;--muted:#9AA8C7;--line:#243055;--accent:#7F9BFF;--accent2:#FFB547;--on:#0A0F1F}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+h1,h2,h3{font-family:Sora,Figtree,sans-serif;margin:0;line-height:1.15}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent2);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+#bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:0;background:var(--accent2);z-index:70}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font:700 18px Sora,sans-serif;color:var(--ink);text-decoration:none}
+.nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;align-items:center}
+.nav ul a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500;font-size:15px}
+.nav ul a:hover,.nav ul a[aria-current="true"]{color:var(--ink);background:var(--surface)}
+#theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font:500 14px Figtree,sans-serif;cursor:pointer}
+.hero{position:relative;min-height:calc(100svh - 60px);display:flex;align-items:center;overflow:hidden}
+#bg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;pointer-events:none}
+.hero .wrap *{pointer-events:auto}
+.hero p.hi{color:var(--muted);margin:0 0 10px;font-size:19px}
+.hero h1{font-size:clamp(40px,8.5vw,86px);font-weight:800;letter-spacing:-.025em}
+.role{font:700 clamp(22px,4vw,34px) Sora,sans-serif;color:var(--accent);margin:14px 0 18px;min-height:1.3em}
+.role::after{content:"";display:inline-block;width:3px;height:1em;background:var(--accent2);margin-left:4px;vertical-align:-.12em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero .lead{max-width:54ch;color:var(--muted);font-size:19px;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font:600 16px Figtree,sans-serif;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface);cursor:pointer}
+.btn.pri{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.btn:hover{transform:translateY(-2px)}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:44px}
+.stats b{display:block;font:800 40px Sora,sans-serif}
+.stats span{color:var(--muted);font-size:15px}
+section.blk{padding:84px 0;border-top:1px solid var(--line)}
+.blk h2{font-size:clamp(28px,4.4vw,42px);margin-bottom:10px}
+.blk .sub{color:var(--muted);margin:0 0 30px;max-width:60ch}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:44px}
+.about p{margin:0 0 14px}
+.edu{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;align-self:start}
+.edu h3{font-size:18px;margin-bottom:6px}.edu p{margin:0;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 18px;font:500 15px Figtree,sans-serif;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 18px;font-weight:500;transition:transform .15s,border-color .15s}
+.chip:hover{transform:translateY(-3px);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 0 20px;cursor:pointer;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover,.card:focus-visible{transform:translateY(-5px);border-color:var(--accent)}
+.card:focus-visible{outline:3px solid var(--accent2)}
+.thumb{height:130px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:var(--on);font:800 38px Sora,sans-serif;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.card>*:not(.thumb){margin:0 20px}
+.card h3{font-size:19px;margin-top:6px}.card p{color:var(--muted);font-size:15.5px;margin-top:0;margin-bottom:0}
+.stack{font-size:13.5px;color:var(--muted)}.more{color:var(--accent);font-weight:600;font-size:15px}
+.tag{align-self:flex-start;font-size:12.5px;font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin-top:6px!important}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);width:min(880px,94vw);max-height:88vh;padding:0}
+dialog::backdrop{background:rgba(5,8,20,.6)}
+.dlg{padding:28px}
+.dlg h3{font-size:26px;margin-bottom:4px}.dlg .when{color:var(--muted);margin:0 0 14px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:16px 0}
+.shots img{width:100%;border:1px solid var(--line);border-radius:8px}
+.ph{border:2px dashed var(--line);border-radius:10px;padding:26px;text-align:center;color:var(--muted);margin:16px 0}
+.x{float:right;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 12px;cursor:pointer;font:500 14px Figtree}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.cert{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.cert h3{font-size:17px}.cert small{color:var(--muted)}.cert a,.cert em{margin-top:8px;font-size:15px;font-weight:600}.cert em{color:var(--muted);font-weight:400}
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+.clist{list-style:none;margin:0;padding:0}
+.clist li{padding:10px 0;border-bottom:1px solid var(--line)}.clist span{display:block;color:var(--muted);font-size:13.5px}
+form label{display:block;font-weight:500;margin:0 0 14px}
+form input,form textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:16px Figtree,sans-serif}
+form textarea{min-height:130px;resize:vertical}
+#note{color:var(--muted);font-size:14.5px;margin:10px 0 0}
+footer{padding:36px 0 56px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:760px){.nav ul li:nth-child(-n+5){display:none}.about,.contact{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.role::after{animation:none}.btn:hover,.card:hover,.chip:hover{transform:none}}
+.links{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);padding:22px 0}.links .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.links span{font-weight:600}#linkRow{display:flex;gap:10px;flex-wrap:wrap}#linkRow a{border:1px solid var(--line);border-radius:999px;padding:7px 18px;text-decoration:none;color:var(--ink);font-weight:500;background:var(--bg)}#linkRow a:hover{border-color:var(--accent);color:var(--accent)}
+.long p{margin:0 0 10px}.cert .row{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}.cert button{all:unset;cursor:pointer;color:var(--accent);font-weight:600;font-size:15px;text-decoration:underline}.cert button:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}.cimg{width:100%;border:1px solid var(--line);border-radius:8px;margin-top:14px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#home">Shiva Shankar</a>
+  <ul>
+    <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li>
+    <li><a href="#certs">Certifications</a></li><li><a href="#contact">Contact</a></li>
+    <li><button id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button></li>
+  </ul>
+</div></header>
+
+<main>
+<section class="hero" id="home">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="hi">Hi, I’m</p>
+    <h1>Kancharla Shiva Shankar</h1>
+    <div class="role" id="role" aria-label="Data Analyst, SQL Developer, Power BI Developer"></div>
+    <p class="lead">I’m a 2026 Computer Science (Data Science) graduate who turns data into dashboards and clear answers. Move your cursor over the dots, then take a look at my work.</p>
+    <div class="btns"><a class="btn pri" href="#projects">View my projects</a><a class="btn" href="#contact">Get in touch</a><a class="btn" id="resumeBtn" href="#" hidden>Download resume</a></div>
+    <div class="stats">
+      <div><b data-count="5">0</b><span>Projects built</span></div>
+      <div><b data-count="11">0</b><span>Certificates and programs</span></div>
+      <div><b data-count="4">0</b><span>Years of B.Tech</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="links"><div class="wrap"><span>Find me online</span><div id="linkRow"></div></div></div>
+
+<section class="blk" id="about"><div class="wrap about">
+  <div>
+    <h2>About me</h2>
+    <!-- EDIT: rewrite in your own words -->
+    <p>I’m a 2026 B.Tech Computer Science (Data Science) graduate. I built an IPL analytics dashboard in Power BI and an employee management application in SAP ABAP.</p>
+    <p>I work with SQL, Python, Excel, Power BI and SAP ABAP to prepare, analyse and visualise data, and I’ve followed the software development life cycle from requirement analysis to testing in my projects. I’m looking for an entry-level data analyst or quality engineer role in analytics.</p>
+  </div>
+  <div class="edu"><h3>Education</h3><p><strong>B.Tech, Computer Science (Data Science)</strong><br>MLR Institute of Technology · 2022 – 2026 (completed)<br>CGPA 8.24</p><p style="margin-top:12px"><strong>Class XII (MPC, State Board)</strong><br>86.3% · 2022</p><p style="margin-top:12px"><strong>Class X (AP State Board)</strong><br>CGPA 10 · 2020</p></div>
+</div></section>
+
+<section class="blk" id="skills"><div class="wrap">
+  <h2>Skills</h2><p class="sub">Pick a group to see the tools I use.</p>
+  <div class="tabs" id="skillTabs"></div><div class="chips" id="skillChips" aria-live="polite"></div>
+</div></section>
+
+<section class="blk" id="projects"><div class="wrap">
+  <h2>Projects</h2><p class="sub">Open any project to read more about it.</p>
+  <div class="tabs" id="projTabs"></div><div class="grid" id="projGrid"></div>
+</div></section>
+
+<section class="blk" id="certs"><div class="wrap">
+  <h2>Certifications</h2><p class="sub">Most recent first. Filter by topic.</p>
+  <div class="tabs" id="certTabs"></div><div class="certs" id="certGrid"></div>
+</div></section>
+
+<section class="blk" id="contact"><div class="wrap contact">
+  <div>
+    <h2>Let’s talk</h2><p class="sub">I’m open to data analyst and SQL roles. Send me a message or find me online.</p>
+    <ul class="clist" id="clist"></ul>
+  </div>
+  <form id="form">
+    <label>Your name<input id="fn" required autocomplete="name"></label>
+    <label>Message<textarea id="fm" required></textarea></label>
+    <button class="btn pri" type="submit" id="send">Send message</button>
+    <p id="note"></p>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Kancharla Shiva Shankar</div></footer>
+
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script>
+/* ====== EDIT YOUR CONTENT HERE ====== */
+const CONFIG={"email": "shivashankar19.kancharla@gmail.com", "phone": "+91 6309537921", "linkedin": "https://www.linkedin.com/in/shivashankar-kancharla/", "leetcode": "https://leetcode.com/u/ShivaShankarKancharla/", "hackerrank": "https://www.hackerrank.com/profile/shivashankar19_1", "resume": "resume.pdf", "github": "https://github.com/shivashankar19"};
+const SKILLS={"Languages": ["Python", "SQL (MySQL)", "ABAP"], "Power BI and Excel": ["Power Query", "DAX measures and KPIs", "Interactive dashboards and filters", "Multi-page reports", "Excel data preparation and analysis"], "Python and tools": ["Pandas", "NumPy", "Git", "GitHub", "VS Code", "SAP GUI", "Eclipse"], "SAP ABAP": ["Reports", "Data Dictionary (DDIC)", "Internal tables", "Open SQL", "Modularization", "ALV", "CDS Views", "RAP"], "Core": ["OOP", "SDLC", "Teamwork", "Analytical thinking"]};
+const PROJECTS=[{"id": "ipl", "type": "data", "title": "IPL Data Analysis with Power BI", "when": "Team project (3 members)", "short": "A five-page Power BI dashboard on 1,212 IPL matches, built with a team of 3.", "long": "<p><strong>About:</strong> Interactive Power BI dashboard analysing IPL match, ball-by-ball, player and team data across seasons. Built in a team of 3.</p><p><strong>Dataset:</strong> Six Excel datasets: ball-by-ball deliveries, matches, players, teams, team aliases and team logos.</p><p><strong>Outcome:</strong> A 5-page report (Home, IPL Overview, Match Analysis, Player Analysis, Team Performance) with KPIs for matches, runs, wickets, sixes and average runs per match, plus toss, venue and season-wise analysis.</p><p><strong>What it shows:</strong> 1,212 matches, 389,928 runs, 14,340 wickets and 15,143 sixes across the seasons. Teams chose to field first in about 66% of matches (800 of 1,212). Wankhede Stadium hosted the most matches (130). Mumbai Indians have the most wins (155), V Kohli is the top run scorer (9.1K) and YS Chahal the top wicket taker (228).</p>", "stack": ["Power BI", "Power Query", "DAX", "Excel"], "github": "https://github.com/shivashankar19/IPL-Data-Analysis-PowerBI", "images": ["ipl-1.jpg", "ipl-2.jpg", "ipl-3.jpg", "ipl-4.jpg", "ipl-5.jpg", "ipl-6.jpg", "ipl-7.jpg", "ipl-8.jpg"]}, {"id": "she", "type": "app", "title": "SheShield: Safety and Emergency Alert System", "when": "January 2026", "short": "An Android safety app with SOS activation, GPS tracking and SMS alerts.", "long": "<p><strong>About:</strong> Android safety app with SOS activation and GPS tracking. It sends Internet and SMS-based alerts for emergency communication.</p><p><strong>Process:</strong> Followed the SDLC phases: requirement analysis, development, testing and deployment.</p><p><strong>Screens:</strong> A one-tap HELP button that alerts your safety circle, a tracking page with live GPS status and nearby safe zones, a Safety Advisor with AI guidance and a prevention checklist, a Safety Circle for emergency contacts, a Welfare and Self-Care page, and login and profile screens.</p>", "stack": ["Android", "Firebase", "Google Maps API", "SMS API"], "github": "https://github.com/shivashankar19/SheShield", "images": ["she-1.jpg", "she-2.jpg", "she-3.jpg", "she-4.jpg", "she-5.jpg", "she-6.jpg", "she-7.jpg"]}, {"id": "erm", "type": "app", "title": "Employee Record Management System", "when": "March 2026", "short": "A SAP ABAP application to create, update and manage employee records.", "long": "<p><strong>About:</strong> SAP ABAP application to create, retrieve, update and manage employee records in custom database tables.</p><p><strong>Features:</strong> CRUD operations using Module Pool Programming, internal tables, work areas and Open SQL, with ALV reports to display and analyse employee data.</p><p><strong>Screens:</strong> A custom table ZSK_EMPLOYEE (employee ID, name, department, designation, salary, date of joining, email and phone) kept up to date through a maintenance view. The report ZSK_EMP_REPORT has a selection screen for department and employee ID range, checks that the department is valid (IT, HR, Finance, Sales or Support), reads the matching records into an internal table and shows them in an ALV grid.</p>", "stack": ["SAP ABAP", "Open SQL", "Internal tables", "ALV"], "github": "https://github.com/shivashankar19/sap-abap-employee-management-system", "images": ["erm-1.jpg", "erm-2.jpg", "erm-3.jpg", "erm-4.jpg", "erm-5.jpg", "erm-6.jpg"]}, {"id": "cc", "type": "app", "title": "CampusConnect", "when": "March 2025", "short": "A student platform built with Python, SQL and a web front end.", "long": "<p>A platform for students, built with Python, SQL, HTML, CSS and JavaScript.</p>", "stack": ["Python", "SQL", "HTML", "CSS", "JavaScript"], "github": "", "images": []}, {"id": "mb", "type": "data", "title": "Medical Bot", "when": "July 2024", "short": "A disease prediction system with personalised health suggestions.", "long": "<p><strong>About:</strong> AI-based disease prediction system that gives personalised health suggestions: precautions, medications, diet and exercise plans.</p><p><strong>Dataset:</strong> Healthcare data covering 132 symptoms and 41 diseases, processed and analysed with Pandas.</p><p><strong>Outcome:</strong> An SVM model trained on the dataset to predict diseases and drive the recommendations.</p>", "stack": ["Python", "SVM", "Pandas"], "github": "https://github.com/shivashankar19/medicalbot", "images": []}];
+const CERTS=[{"n": "Introduction to Power BI", "o": "DataCamp", "d": "Aug 30, 2026", "g": "Data", "note": "", "img": "prev-datacamp.jpg", "pdf": "cert-datacamp.pdf"}, {"n": "SQL (Intermediate)", "o": "HackerRank", "d": "Jun 10, 2026", "g": "Data", "note": "", "img": "prev-hackerrank.jpg", "pdf": "cert-hackerrank.pdf"}, {"n": "SAP Certified Associate: Back-End Developer, ABAP Cloud", "o": "SAP", "d": "May 5, 2026", "g": "Programming", "note": "Expires May 6, 2027", "img": "prev-sap.jpg", "pdf": "cert-sap.pdf"}, {"n": "Oracle Cloud Infrastructure 2025 Certified Data Science Professional", "o": "Oracle", "d": "Oct 7, 2025", "g": "Cloud", "note": "Valid until Oct 7, 2027", "img": "prev-oracle.jpg", "pdf": "cert-oracle.pdf"}, {"n": "Virtual Internship: Data Analyst (Power BI)", "o": "SmartBridge", "d": "Sep 1, 2025", "g": "Internships", "note": "23 Jun 2025 to 11 Aug 2025", "img": "prev-smartbridge.jpg", "pdf": "cert-smartbridge.pdf"}, {"n": "Career Essentials in Data Analysis", "o": "Microsoft and LinkedIn", "d": "Aug 30, 2025", "g": "Data", "note": "", "img": "prev-ms.jpg", "pdf": "cert-ms.pdf"}, {"n": "Google Data Analytics Professional Certificate", "o": "Google (Coursera)", "d": "Jul 5, 2025", "g": "Data", "note": "", "img": "prev-google.jpg", "pdf": "cert-google.pdf"}, {"n": "Data Analytics Job Simulation", "o": "Deloitte (Forage)", "d": "Apr 29, 2025", "g": "Internships", "note": "", "img": "prev-deloitte.jpg", "pdf": "cert-deloitte.pdf"}, {"n": "Data Analytics and Visualization Job Simulation", "o": "Accenture (Forage)", "d": "Jan 16, 2025", "g": "Internships", "note": "", "img": "prev-accenture.jpg", "pdf": "cert-accenture.pdf"}, {"n": "Data Analytics Essentials", "o": "Cisco Networking Academy", "d": "Dec 2, 2024", "g": "Data", "note": "", "img": "prev-cisco.jpg", "pdf": "cert-cisco.pdf"}, {"n": "Python 101 for Data Science", "o": "IBM (Cognitive Class)", "d": "Aug 8, 2023", "g": "Programming", "note": "", "img": "prev-ibm.jpg", "pdf": "cert-ibm.pdf"}];
+/* ====== END OF CONTENT ====== */
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* theme */
+try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
+$('#theme').onclick=()=>{
+  const dark=root.dataset.theme==='dark'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+  const n=dark?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}
+  colors();if(reduce)draw();
+};
+
+/* hero network canvas */
+const cv=$('#bg'),cx=cv.getContext('2d');let W,H,pts=[],mx=-999,my=-999,col={a:'#3B5BFF',b:'#B86E00'};
+function colors(){const s=getComputedStyle(root);col.a=s.getPropertyValue('--accent').trim();col.b=s.getPropertyValue('--accent2').trim()}
+function size(){const r=cv.parentNode.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  pts=Array.from({length:Math.min(80,Math.floor(W*H/13000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:1.5+Math.random()*2}))}
+function draw(){
+  cx.clearRect(0,0,W,H);
+  for(const p of pts){if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+    const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<110&&d>0){p.x+=dx/d*1.3;p.y+=dy/d*1.3}}}
+  for(let i=0;i<pts.length;i++){const p=pts[i];
+    for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<125){cx.globalAlpha=(1-d/125)*.4;cx.strokeStyle=col.a;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
+    const m=Math.hypot(p.x-mx,p.y-my);cx.globalAlpha=m<150?1:.55;cx.fillStyle=m<150?col.b:col.a;cx.beginPath();cx.arc(p.x,p.y,m<150?p.r+1.5:p.r,0,7);cx.fill()}
+  if(!reduce)requestAnimationFrame(draw)
+}
+const hero=$('#home');
+function track(e){const r=hero.getBoundingClientRect(),t=e.touches?e.touches[0]:e;mx=t.clientX-r.left;my=t.clientY-r.top}
+hero.addEventListener('mousemove',track);hero.addEventListener('touchmove',track,{passive:true});
+hero.addEventListener('mouseleave',()=>{mx=my=-999});
+addEventListener('resize',()=>{size();if(reduce)draw()});
+colors();size();draw();
+
+/* role typewriter */
+const roles=['Data Analyst','SQL Developer','Power BI Developer'],tw=$('#role');let ri=0,ci=0,del=false;
+function type(){const w=roles[ri];tw.textContent=w.slice(0,ci);
+  if(!del&&ci===w.length){del=true;return setTimeout(type,1500)}
+  if(del&&ci===0){del=false;ri=(ri+1)%roles.length}
+  ci+=del?-1:1;setTimeout(type,del?40:85)}
+reduce?(tw.textContent=roles[0]):type();
+
+/* counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+  const el=e.target,end=+el.dataset.count;if(reduce){el.textContent=end;return}
+  let n=0;const t=setInterval(()=>{n++;el.textContent=n;if(n>=end)clearInterval(t)},1000/ (end+4)*1.2)}),{threshold:.6});
+$$('[data-count]').forEach(el=>io.observe(el));
+
+/* generic filter tabs */
+function tabs(box,labels,onPick){
+  box.innerHTML=labels.map((l,i)=>`<button type="button" class="tab" aria-pressed="${i===0}">${l}</button>`).join('');
+  box.onclick=e=>{const b=e.target.closest('.tab');if(!b)return;$$('#'+box.id+' .tab').forEach(x=>x.setAttribute('aria-pressed',x===b));onPick(b.textContent)};
+  onPick(labels[0]);
+}
+
+/* skills */
+tabs($('#skillTabs'),Object.keys(SKILLS),k=>{$('#skillChips').innerHTML=SKILLS[k].map(s=>`<span class="chip">${s}</span>`).join('')});
+
+/* projects */
+const initials=t=>t.split(/[\s–-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+tabs($('#projTabs'),['All','Data','Apps'],f=>{
+  const list=PROJECTS.filter(p=>f==='All'||(f==='Data'?p.type==='data':p.type==='app'));
+  $('#projGrid').innerHTML=list.map(p=>`<button class="card" data-id="${p.id}">
+    <span class="thumb">${p.images[0]?`<img src="${p.images[0]}" alt="">`:initials(p.title)}</span>
+    <span class="tag">${p.type==='data'?'Data':'App'}</span><h3>${p.title}</h3><p>${p.short}</p>
+    <span class="stack">${p.stack.join(' · ')}</span><span class="more">View details</span></button>`).join('')});
+const dlg=$('#dlg');
+$('#projGrid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const p=PROJECTS.find(x=>x.id===c.dataset.id);
+  $('#dlgBody').innerHTML=`<button class="x" type="button" id="closeDlg">Close</button><h3>${p.title}</h3><p class="when">${p.when}</p><div class="long">${p.long}</div>
+  ${p.images.length?`<div class="shots">${p.images.map(s=>`<img src="${s}" alt="${p.title} screenshot">`).join('')}</div>`:`<div class="ph">Screenshots for this project will appear here.</div>`}
+  <p class="stack">${p.stack.join(' · ')}</p>${p.github?`<p><a class="btn pri" href="${p.github}" target="_blank" rel="noopener">View on GitHub</a></p>`:''}`;
+  dlg.showModal();$('#closeDlg').onclick=()=>dlg.close()};
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* certifications */
+tabs($('#certTabs'),['All','Data','Cloud','Programming','Internships'],g=>{
+  $('#certGrid').innerHTML=CERTS.map((c,i)=>[c,i]).filter(([c])=>g==='All'||c.g===g).map(([c,i])=>`<div class="cert"><h3>${c.n}</h3><small>${c.o}${c.d?' · '+c.d:''}</small>${c.note?`<small>${c.note}</small>`:''}<div class="row">${c.img?`<button type="button" data-i="${i}">View certificate</button>`:'<em>Certificate coming soon</em>'}${c.pdf?`<a href="${c.pdf}" target="_blank" rel="noopener">Download PDF</a>`:''}</div></div>`).join('')});
+$('#certGrid').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const c=CERTS[+b.dataset.i];
+  $('#dlgBody').innerHTML=`<button class="x" type="button" id="closeDlg">Close</button><h3>${c.n}</h3><p class="when">${c.o}${c.d?' · '+c.d:''}</p><img class="cimg" src="${c.img}" alt="Certificate: ${c.n}">${c.pdf?`<p><a class="btn pri" href="${c.pdf}" target="_blank" rel="noopener">Download PDF</a></p>`:''}`;
+  dlg.showModal();$('#closeDlg').onclick=()=>dlg.close()};
+
+/* contact */
+const rows=[['Email',CONFIG.email,'mailto:'+CONFIG.email],['Phone',CONFIG.phone,'tel:'+CONFIG.phone.replace(/\s/g,'')],['LinkedIn',CONFIG.linkedin,CONFIG.linkedin],['GitHub',CONFIG.github,CONFIG.github],['LeetCode',CONFIG.leetcode,CONFIG.leetcode],['HackerRank',CONFIG.hackerrank,CONFIG.hackerrank]].filter(r=>r[1]);
+$('#clist').innerHTML=rows.map(r=>`<li><span>${r[0]}</span><a href="${r[2]}" target="_blank" rel="noopener">${r[1].replace(/^https?:\/\//,'')}</a></li>`).join('');
+if(CONFIG.resume){const b=$('#resumeBtn');b.href=CONFIG.resume;b.hidden=false}
+$('#form').onsubmit=e=>{e.preventDefault();
+  if(!CONFIG.email){$('#note').textContent='Email messages aren’t switched on yet. Please reach me through GitHub for now.';return}
+  location.href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Message from '+$('#fn').value)+'&body='+encodeURIComponent($('#fm').value);
+  $('#note').textContent='Your email app should open with the message ready to send.'};
+
+$('#linkRow').innerHTML=[['LinkedIn',CONFIG.linkedin],['GitHub',CONFIG.github],['LeetCode',CONFIG.leetcode],['HackerRank',CONFIG.hackerrank],['Email',CONFIG.email&&'mailto:'+CONFIG.email]].filter(l=>l[1]).map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('');
+/* scroll progress + nav highlight */
+addEventListener('scroll',()=>{const h=document.documentElement;$('#bar').style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.nav ul a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id)&&a.setAttribute('aria-current','true'))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('main section').forEach(s=>spy.observe(s));
+</script>
+</body>
+</html>
